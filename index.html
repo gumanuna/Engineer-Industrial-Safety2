@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="ko"><head><!-- SDEDU-JHJ-20261207 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>시대에듀 정종대 산업안전기사</title><style>
+:root{--yellow:#f2ed00;--blue:#00a8e8;--ink:#101820;--pink:#ff2b8a}*{box-sizing:border-box}body{margin:0;background:#e9edf0;color:var(--ink);font-family:Arial,'Malgun Gothic',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100dvh}button{font:inherit;cursor:pointer;border:0;color:var(--ink);font-weight:800}button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.4;cursor:default}.shell{width:min(100vw,450px,56.25dvh);aspect-ratio:9/16;background:var(--ink);color:white;padding:4%;padding:clamp(10px,3.5vw,17px);display:flex;flex-direction:column;gap:clamp(6px,1.3vh,13px);border-radius:24px;box-shadow:0 12px 45px #10182030;overflow:hidden}.brand{font-size:clamp(10px,2.6vw,13px);font-weight:800;letter-spacing:.12em;color:var(--yellow)}h1{font-size:clamp(18px,5vw,26px);margin:3px 0 0;letter-spacing:-.05em;line-height:1.2}.toolbar,.status,.actions,.nav{display:flex;align-items:center;gap:7px}.toolbar button{flex:1;border-radius:8px;padding:8px 2px;font-size:clamp(10px,3vw,13px);background:#35414a;color:white}.toolbar button.active{background:var(--yellow);color:var(--ink)}.toolbar button[data-mode=wrong].active{background:var(--pink)}.toolbar .shuffle{flex:0 0 auto;padding:8px 10px;background:var(--blue);color:var(--ink)}.status{justify-content:space-between;font-size:12px}.track{height:5px;background:#35414a;border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--blue);transition:width .2s}.shell.wrong .fill{background:var(--pink)}.card{flex:1;min-height:0;background:white;color:var(--ink);border:4px solid var(--yellow);border-radius:19px;display:flex;flex-direction:column;position:relative;cursor:pointer;overflow:hidden}.shell.wrong .card{border-color:var(--pink)}.card.back{border-color:var(--blue)}.shell.wrong .card.back{border-color:var(--pink)}.faceLabel{align-self:flex-start;margin:12px 12px 0;padding:5px 9px;border-radius:5px;font-size:11px;background:var(--yellow);font-weight:900}.back .faceLabel{background:var(--blue)}.content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding:10px 9px;overflow-wrap:anywhere;text-align:center}.inner{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:15px}.frontTitle{font-size:clamp(23px,7vw,35px);font-weight:900;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.backTitle{font-size:clamp(13px,4vw,19px);font-weight:800;color:#46525b}.formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;width:100%;font-size:clamp(14px,4.3vw,21px);font-weight:900;line-height:1.4}.frac{display:inline-flex;flex-direction:column;max-width:100%;min-width:0;vertical-align:middle;text-align:center}.num,.den{padding:6px 3px;overflow-wrap:anywhere;word-break:keep-all}.num{border-bottom:2px solid var(--ink)}.mult{white-space:nowrap}.note{font-size:clamp(11px,3vw,14px);color:#58636b;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.hint{text-align:center;font-size:11px;color:#59636b;padding:8px 4px 12px}.actions button{flex:1;padding:clamp(9px,1.8vh,15px) 2px;border-radius:10px;font-size:clamp(13px,4vw,18px)}#know{background:var(--yellow)}#unknown{background:var(--pink)}.nav button{flex:1;background:#35414a;color:white;border-radius:7px;padding:7px;font-size:12px}.foot{text-align:center;font-size:clamp(8px,2.2vw,10px);line-height:1.4;color:#b8c2c9}.reset{background:transparent;color:#b8c2c9;font-size:11px;text-decoration:underline;align-self:center;padding:0}.empty{font-size:18px;font-weight:bold;line-height:1.5}@media(max-width:480px){body{background:var(--ink)}.shell{width:min(100vw,56.25dvh);border-radius:0;box-shadow:none}}@media(max-height:520px) and (orientation:landscape){body{align-items:flex-start}.shell{width:340px;min-height:604px}}
+
+/* Light theme: preserve the original four accent colors. */
+body{background:#edf1f4}.shell{background:#f8fafb;color:var(--ink);box-shadow:0 12px 45px #10182018}.brand{color:var(--ink);border-left:5px solid var(--yellow);padding-left:7px}.toolbar button,.nav button{background:#e5ebef;color:var(--ink)}.toolbar button.active{background:var(--yellow)}.toolbar button[data-mode=wrong].active{background:var(--pink)}.toolbar .shuffle{background:var(--blue)}.track{background:#e0e6ea}.foot,.reset{color:#58636b}.card{box-shadow:0 3px 12px #1018200a}@media(max-width:480px){body{background:#f8fafb}.shell{box-shadow:none}}
+.formula{display:block;line-height:1.75;font-size:clamp(13px,3.8vw,19px);word-break:keep-all;overflow-wrap:anywhere}.frac{vertical-align:middle;margin:0 2px;font-size:.95em}.frac .frac{font-size:.88em}.radical{display:inline-flex;align-items:baseline}.radical>span{border-top:1.5px solid currentColor;padding:0 3px}.backTitle{line-height:1.4;word-break:keep-all}.formula sup{font-size:.72em}</style></head><body><main class="shell" id="shell"><header><div class="brand">시대에듀 정종대 산업안전기사</div><h1>빈출공식 암기카드</h1></header><div class="toolbar"><button data-mode="all" id="all">일반학습</button><button data-mode="wrong" id="wrong">오답복습</button><button class="shuffle" id="shuffle">↝ 섞기</button></div><div class="status"><span id="progress"></span><span id="wrongCount"></span></div><div class="track" role="progressbar" aria-label="학습 위치" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div><section class="card" id="card" role="button" tabindex="0" aria-label="카드 뒤집기"><div class="faceLabel" id="faceLabel"></div><div class="content" id="content" aria-live="polite"></div><div class="hint" id="hint"></div></section><div class="actions"><button id="know">알아요</button><button id="unknown">몰라요</button></div><div class="nav"><button id="prev">‹ 이전</button><button id="next">다음 ›</button></div><button class="reset" id="reset">학습 기록 초기화</button><footer class="foot">*본 학습카드의 고유한 구성과 구현물을 무단으로 모방하거나 상업적으로 이용하는 것을 금합니다.<br>*본 카드는 교재 구매 고객의 개인 학습 용도로만 제공되며, 무단 배포·공유 적발 시 서비스 이용이 중단될 수 있습니다.<br>*모두의 원활한 학습 환경을 위해 정해진 이용 범위와 저작권을 반드시 지켜 주세요.</footer></main><script>
+/* SDEDU-JHJ-20261207 */
+// 계산식 추가: id는 중복되지 않게 지정. 분수형은 numerator / denominator, 일반식은 expression 사용.
+const cards=[
+  {
+    "id": "f1",
+    "name": "하인리히의 총재해 비용",
+    "html": "직접비 + 간접비",
+    "note": "직접비 : 간접비 = 1 : 4"
+  },
+  {
+    "id": "f2",
+    "name": "시몬즈의 재해 비용",
+    "html": "보험비용 + 비보험비용",
+    "note": ""
+  },
+  {
+    "id": "f3",
+    "name": "시몬즈의 비보험비용",
+    "html": "A × 휴업상해건수<br>+ B × 통원상해건수<br>+ C × 응급조치건수<br>+ D × 무상해건수",
+    "note": "A~D: 각 재해 유형별 1건당 평균 비보험비용"
+  },
+  {
+    "id": "f4",
+    "name": "재해율",
+    "html": "<span class=\"frac\"><span class=\"num\">재해자 수</span><span class=\"den\">산재보험적용 근로자 수</span></span> × 100",
+    "note": ""
+  },
+  {
+    "id": "f5",
+    "name": "연천인율",
+    "html": "<span class=\"frac\"><span class=\"num\">재해자 수</span><span class=\"den\">연평균근로자수</span></span> × 1,000",
+    "note": ""
+  },
+  {
+    "id": "f6",
+    "name": "빈도율(도수율)",
+    "html": "<span class=\"frac\"><span class=\"num\">재해건수</span><span class=\"den\">연근로 총 시간수</span></span> × 1,000,000",
+    "note": ""
+  },
+  {
+    "id": "f7",
+    "name": "강도율",
+    "html": "<span class=\"frac\"><span class=\"num\">요양근로손실일수</span><span class=\"den\">연근로 총 시간수</span></span> × 1,000",
+    "note": ""
+  },
+  {
+    "id": "f8",
+    "name": "종합재해지수(FSI)",
+    "html": "<span class=\"radical\">√<span>도수율 × 강도율</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f9",
+    "name": "안전활동률",
+    "html": "<span class=\"frac\"><span class=\"num\">안전활동건수</span><span class=\"den\">근로 총 시간수</span></span> × 1,000,000",
+    "note": ""
+  },
+  {
+    "id": "f10",
+    "name": "환산강도율",
+    "html": "강도율 × 100",
+    "note": "평생근로시간 10만 시간 기준"
+  },
+  {
+    "id": "f11",
+    "name": "환산도수율",
+    "html": "도수율 ÷ 10<br>또는 도수율 × <span class=\"frac\"><span class=\"num\">평생근로시간수</span><span class=\"den\">1,000,000</span></span>",
+    "note": "첫 번째 식은 평생근로시간 10만 시간 기준"
+  },
+  {
+    "id": "f12",
+    "name": "사망만인율",
+    "html": "<span class=\"frac\"><span class=\"num\">사망자 수</span><span class=\"den\">산재보험적용 근로자 수</span></span> × 10,000",
+    "note": ""
+  },
+  {
+    "id": "f13",
+    "name": "휴업재해율",
+    "html": "<span class=\"frac\"><span class=\"num\">휴업재해자 수</span><span class=\"den\">임금근로자 수</span></span> × 100",
+    "note": ""
+  },
+  {
+    "id": "f14",
+    "name": "평균강도율",
+    "html": "<span class=\"frac\"><span class=\"num\">강도율</span><span class=\"den\">도수율</span></span> × 1,000",
+    "note": ""
+  },
+  {
+    "id": "f15",
+    "name": "연근로 총 시간수",
+    "html": "근로자 수 × 연근로일수 × 하루근무시간",
+    "note": "출근율·잔업·조퇴 조건이 제시되면 반영"
+  },
+  {
+    "id": "f16",
+    "name": "출근율",
+    "html": "1 − <span class=\"frac\"><span class=\"num\">결근율(%)</span><span class=\"den\">100</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f17",
+    "name": "휴업일수의 근로손실일수 환산",
+    "html": "휴업일수 × <span class=\"frac\"><span class=\"num\">연근로일수</span><span class=\"den\">365</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f18",
+    "name": "연근로시간수(도수율 이용)",
+    "html": "<span class=\"frac\"><span class=\"num\">재해건수</span><span class=\"den\">도수율</span></span> × 1,000,000",
+    "note": ""
+  },
+  {
+    "id": "f19",
+    "name": "평균근로자수(분기별)",
+    "html": "<span class=\"frac\"><span class=\"num\">각 분기 말 근로자수의 합</span><span class=\"den\">4</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f20",
+    "name": "레빈의 행동법칙",
+    "html": "B = f(P · E)",
+    "note": "B: 인간의 행동, P: 개체, E: 심리적 환경"
+  },
+  {
+    "id": "f21",
+    "name": "리더십의 법칙",
+    "html": "Leadership = f(L, S, F)",
+    "note": "L: 리더, S: 상황, F: 추종자"
+  },
+  {
+    "id": "f22",
+    "name": "데이비스의 동기부여이론: 능력",
+    "html": "지식 × 기능",
+    "note": ""
+  },
+  {
+    "id": "f23",
+    "name": "데이비스의 동기부여이론: 동기유발",
+    "html": "상황 × 태도",
+    "note": ""
+  },
+  {
+    "id": "f24",
+    "name": "데이비스의 동기부여이론: 인간의 성과",
+    "html": "능력 × 동기유발",
+    "note": ""
+  },
+  {
+    "id": "f25",
+    "name": "데이비스의 동기부여이론: 경영의 성과",
+    "html": "인간의 성과 × 물질의 성과",
+    "note": ""
+  },
+  {
+    "id": "f26",
+    "name": "통제표시비(C/D)",
+    "html": "<span class=\"frac\"><span class=\"num\">조종장치의 이동거리</span><span class=\"den\">표시장치의 이동거리</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f27",
+    "name": "에너지 대사율(RMR)",
+    "html": "<span class=\"frac\"><span class=\"num\">노동대사량</span><span class=\"den\">기초대사량</span></span><br>= <span class=\"frac\"><span class=\"num\">작업 시 소비에너지 − 안정 시 소비에너지</span><span class=\"den\">기초대사량</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f28",
+    "name": "휴식시간(min)",
+    "html": "<span class=\"frac\"><span class=\"num\">60(E − 4)</span><span class=\"den\">E − 1.5</span></span> 또는 <span class=\"frac\"><span class=\"num\">60(E − 5)</span><span class=\"den\">E − 1.5</span></span>",
+    "note": "E: 실작업 시 소모에너지(kcal/min), Murrell 방법은 5 적용 / 각 식은 E가 해당 허용 평균 소모에너지(4 또는 5 kcal/min)를 초과하는 경우 적용"
+  },
+  {
+    "id": "f29",
+    "name": "실작업 시 분당 소모에너지(E)",
+    "html": "산소에너지당량 × 작업 시 산소소비량",
+    "note": "산소에너지당량(kcal/L), 분당 산소소비량(L/min), E: kcal/min"
+  },
+  {
+    "id": "f30",
+    "name": "평균고장간격(MTBF)",
+    "html": "<span class=\"frac\"><span class=\"num\">가동시간</span><span class=\"den\">고장건수</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">고장률</span></span>",
+    "note": "MTBF = 1/λ는 고장률이 일정한 경우"
+  },
+  {
+    "id": "f31",
+    "name": "평균수리시간(MTTR)",
+    "html": "<span class=\"frac\"><span class=\"num\">전체 고장시간</span><span class=\"den\">고장건수</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f32",
+    "name": "고장률(λ)",
+    "html": "<span class=\"frac\"><span class=\"num\">고장건수</span><span class=\"den\">총가동시간</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f33",
+    "name": "고장확률 F(t)",
+    "html": "1 − R(t) = 1 − e<sup>−λt</sup>",
+    "note": "고장률이 일정한 경우"
+  },
+  {
+    "id": "f34",
+    "name": "기계설비의 신뢰도(R)",
+    "html": "e<sup>−λt</sup>",
+    "note": "λ: 고장률, t: 가동시간 (고장률 일정)"
+  },
+  {
+    "id": "f35",
+    "name": "직렬 시스템의 신뢰도",
+    "html": "r₁ × r₂ × r₃ × …",
+    "note": "각 구성요소의 고장이 서로 독립인 경우"
+  },
+  {
+    "id": "f36",
+    "name": "병렬 시스템의 신뢰도",
+    "html": "1 − (1 − r₁)(1 − r₂)(1 − r₃)…",
+    "note": "각 구성요소의 고장이 서로 독립인 경우"
+  },
+  {
+    "id": "f37",
+    "name": "직렬 시스템의 평균수명",
+    "html": "MTTF × <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span>",
+    "note": "구성요소의 고장률이 동일하고 일정하며 서로 독립인 경우 / MTTF: 구성요소 1개의 평균고장시간, n: 구성요소 수"
+  },
+  {
+    "id": "f38",
+    "name": "병렬 시스템의 평균수명",
+    "html": "MTTF × (1 + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> + … + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span>)",
+    "note": "구성요소의 고장률이 동일하고 일정하며 서로 독립인 경우 / MTTF: 구성요소 1개의 평균고장시간, n: 구성요소 수"
+  },
+  {
+    "id": "f39",
+    "name": "옥스퍼드지수(습건지수)",
+    "html": "0.85W + 0.15D",
+    "note": "W: 습구온도, D: 건구온도"
+  },
+  {
+    "id": "f40",
+    "name": "습구흑구온도지수(WBGT) – 태양광선 있음",
+    "html": "0.7 × 자연습구온도<br>+ 0.2 × 흑구온도<br>+ 0.1 × 건구온도",
+    "note": ""
+  },
+  {
+    "id": "f41",
+    "name": "습구흑구온도지수(WBGT) – 태양광선 없음",
+    "html": "0.7 × 자연습구온도<br>+ 0.3 × 흑구온도",
+    "note": "옥내 또는 태양광선이 내리쬐지 않는 옥외"
+  },
+  {
+    "id": "f42",
+    "name": "불쾌지수",
+    "html": "(습구온도 + 건구온도) × 0.72 + 40.6",
+    "note": ""
+  },
+  {
+    "id": "f43",
+    "name": "조도(E)",
+    "html": "<span class=\"frac\"><span class=\"num\">I</span><span class=\"den\">r²</span></span>",
+    "note": "I: 광도(cd), r: 광원으로부터의 거리(m) / 점광원에서 빛이 수직으로 입사하는 경우"
+  },
+  {
+    "id": "f44",
+    "name": "거리에 따른 조도(E₂)",
+    "html": "E₁ × (<span class=\"frac\"><span class=\"num\">r₁</span><span class=\"den\">r₂</span></span>)²",
+    "note": "E₁: 기준점 조도, r₁·r₂: 기준점·비교점 거리 / 동일한 점광원 및 동일한 입사각 조건"
+  },
+  {
+    "id": "f45",
+    "name": "반사율(%)",
+    "html": "<span class=\"frac\"><span class=\"num\">광속발산도</span><span class=\"den\">입사조도</span></span> × 100",
+    "note": ""
+  },
+  {
+    "id": "f46",
+    "name": "대비",
+    "html": "<span class=\"frac\"><span class=\"num\">배경의 반사율 − 타겟의 반사율</span><span class=\"den\">배경의 반사율</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f47",
+    "name": "소음노출량(%)",
+    "html": "(<span class=\"frac\"><span class=\"num\">C₁</span><span class=\"den\">T₁</span></span> + <span class=\"frac\"><span class=\"num\">C₂</span><span class=\"den\">T₂</span></span> + … + <span class=\"frac\"><span class=\"num\">Cₙ</span><span class=\"den\">Tₙ</span></span>) × 100",
+    "note": "C: 실제 노출시간, T: 허용 노출시간"
+  },
+  {
+    "id": "f48",
+    "name": "거리에 따른 음압수준(dB₂)",
+    "html": "dB₁ − 20 log(<span class=\"frac\"><span class=\"num\">d₂</span><span class=\"den\">d₁</span></span>)",
+    "note": "d₁·d₂: 기준점·비교점 거리 / 자유음장의 점음원 기준, log는 상용로그"
+  },
+  {
+    "id": "f49",
+    "name": "AND 게이트",
+    "html": "논리식<br>A = X₁ · X₂<br><br>발생확률<br>P = P₁P₂",
+    "note": "발생확률 계산식은 독립사상인 경우. P₁, P₂: 각 입력사상의 발생확률"
+  },
+  {
+    "id": "f50",
+    "name": "OR 게이트",
+    "html": "논리식<br>A = X₁ + X₂<br><br>발생확률<br>P = P₁ + P₂ − P₁P₂",
+    "note": "논리식의 +는 논리합. 발생확률 계산식은 독립사상인 경우"
+  },
+  {
+    "id": "f51",
+    "name": "연삭숫돌의 원주속도(m/s)",
+    "html": "<span class=\"frac\"><span class=\"num\">π × D × N</span><span class=\"den\">60 × 1,000</span></span>",
+    "note": "D: 숫돌 지름(mm), N: 분당 회전수(rpm)"
+  },
+  {
+    "id": "f52",
+    "name": "광전자식 및 양수조작식 방호장치의 안전거리(mm)",
+    "html": "1.6T = 1.6(T₁ + T₂)",
+    "note": "T: 총 정지시간(ms)"
+  },
+  {
+    "id": "f53",
+    "name": "양수기동식 방호장치의 최대 위험시간(ms)",
+    "html": "(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) × <span class=\"frac\"><span class=\"num\">60,000</span><span class=\"den\">spm</span></span>",
+    "note": "n: 클러치 맞물림 개수, spm: 매분 행정수"
+  },
+  {
+    "id": "f54",
+    "name": "양수기동식 방호장치의 안전거리(mm)",
+    "html": "1.6 × Tₘ",
+    "note": "Tₘ: 최대 위험시간(ms)"
+  },
+  {
+    "id": "f55",
+    "name": "가드 개구간격 – 비전동체",
+    "html": "6 + 0.15X",
+    "note": "X: 가드와 위험구역과의 이격거리(mm)"
+  },
+  {
+    "id": "f56",
+    "name": "가드 개구간격 – 전동체",
+    "html": "6 + 0.1X",
+    "note": "X: 가드와 위험구역과의 이격거리(mm)"
+  },
+  {
+    "id": "f57",
+    "name": "지게차의 안정조건",
+    "html": "W × a ≤ G × b",
+    "note": "W: 화물중량, G: 지게차 중량, a·b: 앞바퀴에서 각 중심까지의 거리 / 앞바퀴를 중심으로 한 정적 전도 조건"
+  },
+  {
+    "id": "f58",
+    "name": "지게차 허용 화물중량",
+    "html": "<span class=\"frac\"><span class=\"num\">G × b</span><span class=\"den\">a</span></span>",
+    "note": "앞바퀴 중심의 정적 전도 한계이며 실제 허용하중은 제조사 정격하중 기준을 따름"
+  },
+  {
+    "id": "f59",
+    "name": "통전전류(I)",
+    "html": "<span class=\"frac\"><span class=\"num\">V</span><span class=\"den\">R</span></span>",
+    "note": "V: 전압(V), R: 저항(Ω), I: 전류(A)"
+  },
+  {
+    "id": "f60",
+    "name": "심실세동전류(mA)",
+    "html": "<span class=\"frac\"><span class=\"num\">165</span><span class=\"den\"><span class=\"radical\">√<span>T</span></span></span></span>",
+    "note": "T: 통전시간(s)"
+  },
+  {
+    "id": "f61",
+    "name": "통전시간(s) – 심실세동전류 이용",
+    "html": "(<span class=\"frac\"><span class=\"num\">165</span><span class=\"den\">I</span></span>)²",
+    "note": "I: 심실세동전류(mA)"
+  },
+  {
+    "id": "f62",
+    "name": "위험한계에너지(줄의 법칙)",
+    "html": "I²RT",
+    "note": "I: 통전전류(A), R: 인체저항(Ω), T: 통전시간(s) / I가 mA이면 ÷ 1,000, T가 ms이면 ÷ 1,000하여 환산. 에너지 단위: J"
+  },
+  {
+    "id": "f63",
+    "name": "보호여유도(%)",
+    "html": "<span class=\"frac\"><span class=\"num\">충격절연강도 − 제한전압</span><span class=\"den\">제한전압</span></span> × 100",
+    "note": ""
+  },
+  {
+    "id": "f64",
+    "name": "정전하(Q)",
+    "html": "CV",
+    "note": "C: 정전용량(F), V: 전위(V)"
+  },
+  {
+    "id": "f65",
+    "name": "정전에너지(E)",
+    "html": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> CV² = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> QV",
+    "note": "E: 정전에너지(J)"
+  },
+  {
+    "id": "f66",
+    "name": "가연성 가스의 위험도(H)",
+    "html": "<span class=\"frac\"><span class=\"num\">폭발상한계(U) − 폭발하한계(L)</span><span class=\"den\">폭발하한계(L)</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f67",
+    "name": "혼합가스의 연소한계(르샤틀리에 공식)",
+    "html": "<span class=\"frac\"><span class=\"num\">V₁ + … + Vₙ</span><span class=\"den\"><span class=\"frac\"><span class=\"num\">V₁</span><span class=\"den\">L₁</span></span> + <span class=\"frac\"><span class=\"num\">V₂</span><span class=\"den\">L₂</span></span> + … + <span class=\"frac\"><span class=\"num\">Vₙ</span><span class=\"den\">Lₙ</span></span></span></span>",
+    "note": "Vᵢ: 성분가스 부피비, Lᵢ: 성분가스의 연소한계"
+  },
+  {
+    "id": "f68",
+    "name": "유기물 1몰의 완전연소에 필요한 산소 몰수",
+    "html": "x + <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">4</span></span> − <span class=\"frac\"><span class=\"num\">z</span><span class=\"den\">2</span></span>",
+    "note": "유기물 일반식: CₓHᵧO𝓏"
+  },
+  {
+    "id": "f69",
+    "name": "유기물의 완전연소식",
+    "html": "CₓHᵧO𝓏 + (x + <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">4</span></span> − <span class=\"frac\"><span class=\"num\">z</span><span class=\"den\">2</span></span>)O₂<br>→ xCO₂ + <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">2</span></span>H₂O",
+    "note": ""
+  },
+  {
+    "id": "f70",
+    "name": "최소산소농도(MOC)",
+    "html": "폭발하한계(%) × <span class=\"frac\"><span class=\"num\">완전연소에 필요한 산소 몰수</span><span class=\"den\">연료 몰수</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f71",
+    "name": "완전연소 조성농도(CST, %)",
+    "html": "<span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">1 + 4.773(n + <span class=\"frac\"><span class=\"num\">m − f − 2λ</span><span class=\"den\">4</span></span>)</span></span>",
+    "note": "n: 탄소, m: 수소, f: 할로겐, λ: 산소 원자수(원고 기호)"
+  },
+  {
+    "id": "f72",
+    "name": "산업안전보건관리비 대상액",
+    "html": "직접재료비 + 간접재료비 + 직접노무비",
+    "note": ""
+  },
+  {
+    "id": "f73",
+    "name": "산업안전보건관리비",
+    "html": "5억 원 미만<br>대상액 × 비율<br><br>5억 원 이상 ~ 50억 원 미만<br>대상액 × 비율 + 기초액<br><br>50억 원 이상<br>대상액 × 비율",
+    "note": "공사 종류와 대상액 규모별 계상 기준표 적용. 산출액 이상으로 계상"
+  },
+  {
+    "id": "f74",
+    "name": "산업안전보건관리비 – 관급재료비 포함 시",
+    "html": "① (관급재료비·완제품 가액 포함 재료비 + 직접노무비) × 비율 + 기초액<br><br>② [(관급재료비·완제품 가액 제외 재료비 + 직접노무비) × 비율 + 기초액] × 1.2",
+    "note": "①과 ② 중 작은 값 이상의 금액으로 계상. 각 대상액 규모별 비율 적용, 기초액은 5억 원 이상 50억 원 미만인 경우에만 적용"
+  },
+  {
+    "id": "f75",
+    "name": "산업안전보건관리비 – 대상액 구분 불가 시",
+    "html": "총공사금액 × 70% × 비율 + 기초액",
+    "note": "총공사금액의 70%를 대상액으로 하여 규모별 비율 적용. 기초액은 대상액 5억 원 이상 50억 원 미만인 경우에만 적용. 산출액 이상으로 계상"
+  },
+  {
+    "id": "f76",
+    "name": "산업안전보건관리비 – 대상액 구분 불가 및 관급재료비 포함",
+    "html": "① 총공사금액 × 70% × 비율 + 기초액<br><br>② [(총공사금액 × 70% − 관급재료비·완제품 가액) × 비율 + 기초액] × 1.2",
+    "note": "①과 ② 중 작은 값 이상의 금액으로 계상. 각 대상액 규모별 비율 적용, 기초액은 5억 원 이상 50억 원 미만인 경우에만 적용"
+  },
+  {
+    "id": "f77",
+    "name": "안전율(안전계수) – 와이어로프 등 달기구",
+    "html": "<span class=\"frac\"><span class=\"num\">달기구의 절단하중</span><span class=\"den\">달기구에 걸리는 하중의 최댓값</span></span>",
+    "note": "산업안전보건기준에 관한 규칙 제163조"
+  },
+  {
+    "id": "f78",
+    "name": "두 줄 걸이(대칭)의 와이어로프 한 가닥에 걸리는 하중",
+    "html": "<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">2</span></span> ÷ cos(<span class=\"frac\"><span class=\"num\">θ</span><span class=\"den\">2</span></span>)",
+    "note": "W: 화물의 무게, θ: 두 와이어로프 사이의 각도"
+  },
+  {
+    "id": "f79",
+    "name": "와이어로프에 걸리는 총 하중",
+    "html": "정하중 + 동하중<br>= 정하중 + (정하중 × <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">g</span></span>)",
+    "note": "a: 가속도, g: 중력가속도 / 화물을 상향 가속하는 경우"
+  },
+  {
+    "id": "f80",
+    "name": "최대 안전하중",
+    "html": "<span class=\"frac\"><span class=\"num\">절단하중</span><span class=\"den\">안전계수</span></span>",
+    "note": ""
+  },
+  {
+    "id": "f81",
+    "name": "무게(N, kN)",
+    "html": "질량(kg) × 중력가속도(9.8m/s²)<br>무게(kN) = 무게(N) ÷ 1,000",
+    "note": ""
+  }
+];
+const key='industrial-safety-formula-full-v1';const ids=cards.map(c=>c.id);const lookup=new Map(cards.map(c=>[c.id,c]));let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}const valid=a=>Array.isArray(a)?[...new Set(a.filter(x=>lookup.has(x)))]:[];let order=valid(saved.order);order.push(...ids.filter(x=>!order.includes(x)));let wrong=valid(saved.wrong);let mode=saved.mode==='wrong'?'wrong':'all';let positions={all:saved.positions?.all||order[0],wrong:saved.positions?.wrong||wrong[0]};let flipped=false;const $=id=>document.getElementById(id);const deck=()=>mode==='all'?order:order.filter(x=>wrong.includes(x));function save(){try{localStorage.setItem(key,JSON.stringify({order,wrong,mode,positions}))}catch(e){}}function current(){const d=deck();if(!d.includes(positions[mode]))positions[mode]=d[0];return positions[mode]}function el(tag,cls,txt){const node=document.createElement(tag);node.className=cls;if(txt!==undefined)node.textContent=txt;return node}function render(){const d=deck(),id=current(),i=d.indexOf(id),c=lookup.get(id);$('shell').classList.toggle('wrong',mode==='wrong');$('all').classList.toggle('active',mode==='all');$('wrong').classList.toggle('active',mode==='wrong');$('all').setAttribute('aria-pressed',mode==='all');$('wrong').setAttribute('aria-pressed',mode==='wrong');$('progress').textContent=`${i+1} / ${d.length}`;$('wrongCount').textContent=`오답 ${wrong.length}개`;const p=d.length?100*(i+1)/d.length:0;$('fill').style.width=p+'%';$('track').setAttribute('aria-valuenow',Math.round(p));$('card').classList.toggle('back',flipped&&!!c);$('faceLabel').textContent=!c?'COMPLETE':flipped?'FORMULA':'QUESTION';$('hint').textContent=!c?'일반학습으로 돌아가 다시 학습할 수 있습니다.':flipped?'카드를 터치하면 앞면으로 돌아갑니다.':'카드를 터치하면 계산식이 나옵니다.';const inner=el('div','inner');$('content').replaceChildren(inner);if(!c){inner.append(el('div','empty','복습할 오답카드가 없습니다.'))}else if(!flipped){inner.append(el('div','frontTitle',c.name))}else{inner.append(el('div','backTitle',c.name));const f=el('div','formula');if(c.html){f.innerHTML=c.html}else if(c.numerator&&c.denominator){const fraction=el('span','frac');fraction.append(el('span','num',c.numerator),el('span','den',c.denominator));f.append(fraction);if(c.multiplier)f.append(el('span','mult','× '+c.multiplier))}else f.textContent=c.expression||'';inner.append(f);if(c.note)inner.append(el('div','note',c.note))}for(const b of ['know','unknown'])$(b).disabled=!c||!flipped;for(const b of ['prev','next','shuffle'])$(b).disabled=d.length<2;save()}
+function move(delta){const d=deck();if(!d.length)return;positions[mode]=d[(d.indexOf(current())+delta+d.length)%d.length];flipped=false;render()}function mark(known){if(!flipped)return;const d=deck(),id=current();if(!id)return;const i=d.indexOf(id);if(known)wrong=wrong.filter(x=>x!==id);else if(!wrong.includes(id))wrong.push(id);const nextDeck=deck();positions[mode]=d.length===1&&nextDeck.includes(id)?id:d.slice(i+1).concat(d.slice(0,i)).find(x=>nextDeck.includes(x))||nextDeck[0];flipped=false;render()}function flip(){if(!current())return;flipped=!flipped;render()}$('card').onclick=flip;$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('know').onclick=()=>mark(true);$('unknown').onclick=()=>mark(false);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);for(const m of ['all','wrong'])$(m).onclick=()=>{mode=m;flipped=false;render()};$('shuffle').onclick=()=>{const d=deck().slice();for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}if(mode==='all')order=d;else{let j=0;order=order.map(x=>wrong.includes(x)?d[j++]:x)}positions[mode]=d[0];flipped=false;render()};$('reset').onclick=()=>{if(!confirm('학습 위치와 오답 기록을 모두 초기화할까요?'))return;order=ids.slice();wrong=[];mode='all';positions={all:order[0],wrong:null};flipped=false;render()};render();
+</script></body></html>
